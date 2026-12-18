@@ -64,17 +64,17 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Combat Arena Division',
     description: 'Undefeated duelists, arena combatants, and tournament gladiators competing in ranked combat.',
     icon: Swords,
-    primaryColor: '#ef4444',
-    badgeStyle: 'bg-gradient-to-r from-red-600 via-orange-600 to-amber-500 text-white shadow-md shadow-red-600/30 border border-red-400/50',
+    primaryColor: '#a65258',
+    badgeStyle: 'bg-red-950/90 text-red-200 border border-red-500/40 font-semibold',
     badgeIcon: Swords,
     badgeLabel: 'COMBAT MASTER',
-    tabActiveStyle: 'bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold shadow-lg shadow-red-600/25',
-    tabInactiveStyle: 'text-red-400 hover:text-white bg-red-950/30 hover:bg-red-900/40 border border-red-500/30',
-    cardBorder: 'border-red-500/45 hover:border-orange-400 shadow-xl shadow-red-500/10',
-    cardBg: 'bg-gradient-to-b from-red-950/30 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-red-600/20 via-orange-600/15 to-transparent',
-    accentText: 'text-orange-400',
-    fieryGlow: true,
+    tabActiveStyle: 'bg-red-900/90 text-red-100 font-bold border border-red-500/50',
+    tabInactiveStyle: 'text-red-300/90 hover:text-white bg-slate-900/70 hover:bg-red-950/50 border border-slate-800',
+    cardBorder: 'border-red-500/30 hover:border-red-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-red-900/20 to-transparent',
+    accentText: 'text-red-300',
+    fieryGlow: false,
   },
   'Builders': {
     id: 'Builders',
@@ -83,15 +83,15 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Architectural Blueprint Hub',
     description: 'Master architects crafting grand realm citadels, mega-structures, and creative community wonders.',
     icon: Hammer,
-    primaryColor: '#06b6d4',
-    badgeStyle: 'bg-gradient-to-r from-cyan-500 to-sky-400 text-slate-950 font-bold shadow-md shadow-cyan-500/25 border border-cyan-300/60',
+    primaryColor: '#467c96',
+    badgeStyle: 'bg-cyan-950/90 text-cyan-200 border border-cyan-500/40 font-semibold',
     badgeIcon: Hammer,
     badgeLabel: 'BLUEPRINT ARTISAN',
-    tabActiveStyle: 'bg-gradient-to-r from-cyan-500 to-sky-500 text-slate-950 font-bold shadow-lg shadow-cyan-500/25',
-    tabInactiveStyle: 'text-cyan-300 hover:text-white bg-cyan-950/30 hover:bg-cyan-900/40 border border-cyan-500/30',
-    cardBorder: 'border-cyan-500/45 hover:border-sky-300 shadow-xl shadow-cyan-500/10',
-    cardBg: 'bg-gradient-to-b from-cyan-950/25 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-cyan-500/20 via-sky-500/10 to-transparent',
+    tabActiveStyle: 'bg-cyan-900/90 text-cyan-100 font-bold border border-cyan-500/50',
+    tabInactiveStyle: 'text-cyan-300/90 hover:text-white bg-slate-900/70 hover:bg-cyan-950/50 border border-slate-800',
+    cardBorder: 'border-cyan-500/30 hover:border-cyan-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-cyan-900/20 to-transparent',
     accentText: 'text-cyan-300',
     blueprintGrid: true,
   },
@@ -102,17 +102,17 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Verified Hardcore Gauntlet',
     description: 'Elite trial conquerors completing extreme solo hardcore challenges, flawless runs, and survival gauntlets with video evidence.',
     icon: Flame,
-    primaryColor: '#d946ef',
-    badgeStyle: 'bg-gradient-to-r from-amber-400 via-purple-400 to-amber-300 text-slate-950 font-extrabold shadow-lg shadow-purple-500/25 border border-amber-300',
+    primaryColor: '#c99d4e',
+    badgeStyle: 'bg-purple-950/90 text-amber-200 border border-amber-500/35 font-semibold',
     badgeIcon: ShieldCheck,
     badgeLabel: 'VERIFIED CHALLENGER',
-    tabActiveStyle: 'bg-gradient-to-r from-amber-400 via-purple-500 to-amber-300 text-slate-950 font-extrabold shadow-lg shadow-purple-500/30',
-    tabInactiveStyle: 'text-amber-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/50 border border-purple-500/40',
-    cardBorder: 'border-purple-500/55 hover:border-amber-400 shadow-2xl shadow-purple-500/15',
-    cardBg: 'bg-gradient-to-b from-[#1b1029] via-[#0e121d] to-[#070b10]',
-    cardGlow: 'from-purple-600/30 via-amber-500/20 to-transparent',
+    tabActiveStyle: 'bg-purple-900/90 text-amber-200 font-bold border border-amber-500/45',
+    tabInactiveStyle: 'text-amber-300/90 hover:text-white bg-slate-900/70 hover:bg-purple-950/50 border border-slate-800',
+    cardBorder: 'border-purple-500/30 hover:border-amber-400/45',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-purple-900/20 to-transparent',
     accentText: 'text-amber-300',
-    neonPurpleGold: true,
+    neonPurpleGold: false,
   },
   'Mini-Game Champions': {
     id: 'Mini-Game Champions',
@@ -121,15 +121,15 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Arcade Arena League',
     description: 'Speedrun, Parkour, TNT Run, and Spleef champions dominating high-tempo crossplay minigame arenas.',
     icon: Zap,
-    primaryColor: '#eab308',
-    badgeStyle: 'bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 font-bold shadow-md shadow-yellow-500/25 border border-yellow-300',
+    primaryColor: '#a89046',
+    badgeStyle: 'bg-yellow-950/90 text-yellow-200 border border-yellow-500/40 font-semibold',
     badgeIcon: Zap,
     badgeLabel: 'ARCADE CHAMPION',
-    tabActiveStyle: 'bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-bold shadow-lg shadow-yellow-500/25',
-    tabInactiveStyle: 'text-yellow-400 hover:text-white bg-yellow-950/30 hover:bg-yellow-900/40 border border-yellow-500/30',
-    cardBorder: 'border-yellow-500/45 hover:border-amber-300 shadow-xl shadow-yellow-500/10',
-    cardBg: 'bg-gradient-to-b from-yellow-950/20 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-yellow-500/20 via-amber-500/10 to-transparent',
+    tabActiveStyle: 'bg-yellow-950 text-yellow-200 font-bold border border-yellow-500/50',
+    tabInactiveStyle: 'text-yellow-300/90 hover:text-white bg-slate-900/70 hover:bg-yellow-950/40 border border-slate-800',
+    cardBorder: 'border-yellow-500/30 hover:border-yellow-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-yellow-900/15 to-transparent',
     accentText: 'text-yellow-300',
   },
   'Event Winners': {
@@ -139,33 +139,33 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Seasonal Tournament Laurels',
     description: 'Trophy holders and champions of official weekend tournaments, Ender Dragon cups, and seasonal festivals.',
     icon: Trophy,
-    primaryColor: '#f59e0b',
-    badgeStyle: 'bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300 text-slate-950 font-bold shadow-md shadow-amber-500/25 border border-amber-300',
+    primaryColor: '#b0833b',
+    badgeStyle: 'bg-amber-950/90 text-amber-200 border border-amber-500/40 font-semibold',
     badgeIcon: Medal,
     badgeLabel: 'TOURNAMENT VICTOR',
-    tabActiveStyle: 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25',
-    tabInactiveStyle: 'text-amber-400 hover:text-white bg-amber-950/30 hover:bg-amber-900/40 border border-amber-500/30',
-    cardBorder: 'border-amber-500/45 hover:border-yellow-400 shadow-xl shadow-amber-500/10',
-    cardBg: 'bg-gradient-to-b from-amber-950/25 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-amber-500/20 via-orange-500/10 to-transparent',
+    tabActiveStyle: 'bg-amber-900/90 text-amber-100 font-bold border border-amber-500/50',
+    tabInactiveStyle: 'text-amber-300/90 hover:text-white bg-slate-900/70 hover:bg-amber-950/40 border border-slate-800',
+    cardBorder: 'border-amber-500/30 hover:border-amber-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-amber-900/20 to-transparent',
     accentText: 'text-amber-300',
   },
   'Community Beta': {
     id: 'Community Beta',
     name: 'Community Beta',
     shortLabel: 'Community Beta',
-    vibeTag: 'Futuristic Pioneer Circle',
+    vibeTag: 'Pioneer Testing Circle',
     description: 'Top beta auditors, test network pioneers, and long-standing citizens shaping server balance and community health.',
     icon: Terminal,
-    primaryColor: '#14b8a6',
-    badgeStyle: 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md shadow-teal-500/25 border border-teal-300',
+    primaryColor: '#418078',
+    badgeStyle: 'bg-teal-950/90 text-teal-200 border border-teal-500/40 font-semibold',
     badgeIcon: Sparkles,
     badgeLabel: 'BETA PIONEER',
-    tabActiveStyle: 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-lg shadow-teal-500/25',
-    tabInactiveStyle: 'text-teal-300 hover:text-white bg-teal-950/30 hover:bg-teal-900/40 border border-teal-500/30',
-    cardBorder: 'border-teal-500/45 hover:border-emerald-300 shadow-xl shadow-teal-500/10',
-    cardBg: 'bg-gradient-to-b from-teal-950/25 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-teal-500/20 via-emerald-500/10 to-transparent',
+    tabActiveStyle: 'bg-teal-900/90 text-teal-100 font-bold border border-teal-500/50',
+    tabInactiveStyle: 'text-teal-300/90 hover:text-white bg-slate-900/70 hover:bg-teal-950/40 border border-slate-800',
+    cardBorder: 'border-teal-500/30 hover:border-teal-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-teal-900/20 to-transparent',
     accentText: 'text-teal-300',
   },
   'Most Play Time': {
@@ -175,17 +175,17 @@ export const CATEGORY_STYLES: Record<CanonicalLeaderboardCategory, CategoryStyle
     vibeTag: 'Endurance & Dedication Vanguard',
     description: 'Legendary server veterans with the highest cumulative hours logged, tireless survivalists, and realm pioneers.',
     icon: Clock,
-    primaryColor: '#8b5cf6',
-    badgeStyle: 'bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 text-white font-bold shadow-md shadow-indigo-500/25 border border-indigo-400/50',
+    primaryColor: '#636f9e',
+    badgeStyle: 'bg-indigo-950/90 text-indigo-200 border border-indigo-400/35 font-semibold',
     badgeIcon: Clock,
     badgeLabel: 'PLAY TIME LEGEND',
-    tabActiveStyle: 'bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white font-bold shadow-lg shadow-indigo-600/25',
-    tabInactiveStyle: 'text-indigo-300 hover:text-white bg-indigo-950/30 hover:bg-indigo-900/40 border border-indigo-500/30',
-    cardBorder: 'border-indigo-500/45 hover:border-violet-300 shadow-xl shadow-indigo-500/10',
-    cardBg: 'bg-gradient-to-b from-indigo-950/25 via-slate-900/90 to-slate-900/95',
-    cardGlow: 'from-violet-600/20 via-indigo-600/15 to-transparent',
+    tabActiveStyle: 'bg-indigo-900/90 text-indigo-100 font-bold border border-indigo-400/45',
+    tabInactiveStyle: 'text-indigo-300/90 hover:text-white bg-slate-900/70 hover:bg-indigo-950/40 border border-slate-800',
+    cardBorder: 'border-indigo-500/30 hover:border-indigo-400/50',
+    cardBg: 'bg-slate-900/95',
+    cardGlow: 'from-indigo-900/20 to-transparent',
     accentText: 'text-indigo-300',
-    chronoTimeAura: true,
+    chronoTimeAura: false,
   },
 };
 
@@ -246,13 +246,13 @@ export const LeaderboardSection: React.FC<LeaderboardViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Header and Filter Navigation Bar */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-800/80 pb-6">
-        <div>
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-slate-800/80 pb-6">
+        <div className="min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
             <Trophy className="w-3.5 h-3.5" />
             <span>Crossplay Season IV Rankings</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
             {title}
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
@@ -264,7 +264,7 @@ export const LeaderboardSection: React.FC<LeaderboardViewProps> = ({
         <div
           role="tablist"
           aria-label="Leaderboard Category Filter"
-          className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 shrink-0 shadow-lg"
+          className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 w-full xl:w-auto max-w-full shadow-lg"
         >
           <button
             type="button"
@@ -498,25 +498,14 @@ export const LeaderboardSection: React.FC<LeaderboardViewProps> = ({
                               onSelectPlayer(player);
                             }
                           }}
-                          className={`relative rounded-3xl p-6 flex flex-col justify-between space-y-5 border-2 transition-all cursor-pointer group overflow-hidden ${
+                          className={`relative rounded-2xl p-6 flex flex-col justify-between space-y-5 border transition-colors cursor-pointer group overflow-hidden bg-slate-900/95 ${
                             isFirst
-                              ? 'border-amber-400/90 shadow-2xl shadow-amber-500/20 bg-gradient-to-b from-amber-500/20 via-slate-900/95 to-slate-900/95 hover:border-amber-300'
+                              ? 'border-amber-400/65 hover:border-amber-300/80'
                               : isSecond
-                                ? 'border-slate-300/80 shadow-xl shadow-slate-300/15 bg-gradient-to-b from-slate-300/15 via-slate-900/95 to-slate-900/95 hover:border-white'
-                                : 'border-amber-700/80 shadow-xl shadow-amber-700/15 bg-gradient-to-b from-amber-800/15 via-slate-900/95 to-slate-900/95 hover:border-amber-600'
+                                ? 'border-slate-400/55 hover:border-slate-200/75'
+                                : 'border-amber-700/60 hover:border-amber-500/75'
                           }`}
                         >
-                          {/* Gamified Metallic Frame Shine */}
-                          <div
-                            className={`absolute top-0 right-0 w-36 h-36 rounded-full blur-2xl pointer-events-none ${
-                              isFirst
-                                ? 'bg-amber-400/20'
-                                : isSecond
-                                  ? 'bg-slate-300/15'
-                                  : 'bg-amber-700/15'
-                            }`}
-                          />
-
                           {/* Blueprint grid effect for Builders card */}
                           {style.blueprintGrid && (
                             <div

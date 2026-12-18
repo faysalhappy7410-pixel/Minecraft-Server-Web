@@ -168,11 +168,11 @@ export const InformationPage: React.FC = () => {
         </div>
 
         {/* Quick Copy Endpoints Widget in Header */}
-        <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-4 space-y-3 shrink-0 min-w-[270px]">
-          <div className="flex items-center justify-between gap-3">
-            <div>
+        <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-4 space-y-3 shrink-0 w-full sm:w-auto sm:min-w-[270px]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
               <span className="text-[11px] text-slate-400 block">Java Edition IP</span>
-              <span className="font-mono text-sm font-bold text-emerald-300">{javaIpOnly}</span>
+              <span className="font-mono text-sm font-bold text-emerald-300 break-all">{javaIpOnly}</span>
             </div>
             <button
               type="button"

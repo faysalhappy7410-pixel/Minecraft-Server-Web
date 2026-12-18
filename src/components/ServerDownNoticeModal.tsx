@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ExternalLink,
+  Heart,
   MessageSquare,
   ServerOff,
   Users,
@@ -25,7 +26,29 @@ const DiscordIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }
 
 export const ServerDownNoticeModal: React.FC = () => {
   const { siteSettings, socialLinks } = useApp();
-  const [isOpen, setIsOpen] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
+
+  const isEnabled = siteSettings.serverDownNoticeEnabled !== false;
+  const isOpen = isEnabled && !dismissed;
+
+  const title =
+    siteSettings.serverDownNoticeTitle?.trim() || 'Server Is Temporarily Down';
+  const message =
+    siteSettings.serverDownNoticeMessage?.trim() ||
+    'Hey everyone — the PRO PLAYERS Minecraft server is on a short pause right now.';
+  const reason1Title =
+    siteSettings.serverDownNoticeReason1Title?.trim() || 'Player Shortage';
+  const reason1Desc =
+    siteSettings.serverDownNoticeReason1Desc?.trim() ||
+    "With fewer active players online lately, we've paused the realms until the community is ready to jump back in together.";
+  const reason2Title =
+    siteSettings.serverDownNoticeReason2Title?.trim() || 'Insufficient Funding';
+  const reason2Desc =
+    siteSettings.serverDownNoticeReason2Desc?.trim() ||
+    "Keeping our crossplay server running requires ongoing hosting funds that we currently don't have enough to cover.";
+  const discordNote =
+    siteSettings.serverDownNoticeDiscordNote?.trim() ||
+    'Want to check on server status, ask a question, or stay updated on when we come back? Connect with us anytime on our official Discord server!';
 
   // Resolve the live Discord URL from Firestore social_links or site_settings
   const discordUrl =
@@ -49,7 +72,7 @@ export const ServerDownNoticeModal: React.FC = () => {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsOpen(false);
+        setDismissed(true);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -68,42 +91,32 @@ export const ServerDownNoticeModal: React.FC = () => {
       aria-modal="true"
       aria-labelledby="server-down-notice-title"
       aria-describedby="server-down-notice-desc"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#04060A]/80 backdrop-blur-md overflow-y-auto animate-backdrop-enter"
-      onClick={() => setIsOpen(false)}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#070A0D]/82 backdrop-blur-sm overflow-y-auto animate-backdrop-enter"
+      onClick={() => setDismissed(true)}
     >
       <div
-        className="relative w-full max-w-lg my-auto rounded-3xl overflow-hidden border border-amber-500/35 bg-gradient-to-b from-[#151924] via-[#0E121B] to-[#080B11] shadow-2xl shadow-black/75 animate-modal-pop"
+        className="relative w-full max-w-lg my-auto rounded-2xl overflow-hidden border border-slate-700/80 bg-[#111923] shadow-2xl shadow-black/60 animate-modal-pop"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Accent Line */}
+        {/* Clean Two-Tone Top Accent Bar */}
         <div
-          className="h-1 w-full bg-gradient-to-r from-amber-400 via-rose-500 to-[#5865F2]"
-          aria-hidden="true"
-        />
-
-        {/* Ambient Corner Glows */}
-        <div
-          className="pointer-events-none absolute -top-20 -right-16 w-56 h-56 rounded-full bg-amber-500/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-[#5865F2]/20 blur-3xl"
+          className="h-0.5 w-full bg-gradient-to-r from-amber-500/85 to-emerald-500/85"
           aria-hidden="true"
         />
 
         {/* Content */}
-        <div className="relative p-6 sm:p-8 space-y-6">
+        <div className="relative p-6 sm:p-7 space-y-5">
           {/* Header Top Row: Status + Close */}
           <div className="flex items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-950/70 border border-amber-500/30 text-amber-300 text-[11px] font-mono font-semibold uppercase tracking-wider">
               <ServerOff className="w-3.5 h-3.5 shrink-0" />
               <span>Temporarily Offline</span>
             </div>
 
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              onClick={() => setDismissed(true)}
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               aria-label="Close server notice"
             >
               <X className="w-5 h-5" />
@@ -112,7 +125,7 @@ export const ServerDownNoticeModal: React.FC = () => {
 
           {/* Brand & Headline */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-slate-950/70 border border-slate-800/90 flex items-center justify-center p-2 shrink-0 shadow-inner">
+            <div className="w-14 h-14 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center p-2 shrink-0">
               <ResilientImage
                 src={siteSettings.officialLogoUrl}
                 alt="PRO PLAYERS Logo"
@@ -123,55 +136,60 @@ export const ServerDownNoticeModal: React.FC = () => {
             <div className="space-y-1">
               <h2
                 id="server-down-notice-title"
-                className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight"
+                className="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight leading-tight"
               >
-                Server Is Temporarily Down
+                {title}
               </h2>
               <p
                 id="server-down-notice-desc"
                 className="text-sm text-slate-300 leading-relaxed"
               >
-                Hey everyone — the PRO PLAYERS Minecraft server is on a short pause right now.
+                {message}
               </p>
             </div>
           </div>
 
           {/* Clear Reasons Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="rounded-2xl bg-slate-900/80 border border-amber-500/20 p-4 space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2">
               <div className="flex items-center gap-2 text-amber-300">
-                <span className="p-1.5 rounded-lg bg-amber-500/15 border border-amber-500/25">
-                  <Users className="w-4 h-4" />
-                </span>
-                <h3 className="font-display text-sm font-bold text-white">
-                  Player Shortage
+                <Users className="w-4 h-4 shrink-0" />
+                <h3 className="font-display text-sm font-bold text-slate-100">
+                  {reason1Title}
                 </h3>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                With fewer active players online lately, we&apos;ve paused the realms until the community is ready to jump back in together.
+              <p className="text-xs text-slate-400 leading-relaxed">
+                {reason1Desc}
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-900/80 border border-rose-500/20 p-4 space-y-2">
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2">
               <div className="flex items-center gap-2 text-rose-300">
-                <span className="p-1.5 rounded-lg bg-rose-500/15 border border-rose-500/25">
-                  <Wallet className="w-4 h-4" />
-                </span>
-                <h3 className="font-display text-sm font-bold text-white">
-                  Insufficient Funding
+                <Wallet className="w-4 h-4 shrink-0" />
+                <h3 className="font-display text-sm font-bold text-slate-100">
+                  {reason2Title}
                 </h3>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Keeping our crossplay server running requires ongoing hosting funds that we currently don&apos;t have enough to cover.
+              <p className="text-xs text-slate-400 leading-relaxed">
+                {reason2Desc}
               </p>
             </div>
           </div>
 
           {/* Discord Communication Message */}
-          <div className="rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/30 p-4 flex items-start gap-3">
-            <MessageSquare className="w-4 h-4 text-[#8B95F9] shrink-0 mt-0.5" />
-            <p className="text-xs sm:text-sm text-indigo-100/95 leading-relaxed">
-              Want to check on server status, ask a question, or stay updated on when we come back? Connect with us anytime on our official Discord server!
+          <div className="rounded-xl bg-slate-950/65 border border-slate-800 p-4 space-y-2.5">
+            <div className="flex items-start gap-3">
+              <MessageSquare className="w-4 h-4 text-indigo-300 shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {discordNote}
+              </p>
+            </div>
+            <p className="text-[11px] text-slate-400 leading-relaxed flex items-start gap-2 pl-7 border-t border-slate-800/70 pt-2.5">
+              <Heart className="w-3.5 h-3.5 text-emerald-400/90 shrink-0 mt-0.5" />
+              <span>
+                Optional support: Helping with hosting costs is 100% voluntary—message us on
+                Discord anytime if you&apos;d like to ask.
+              </span>
             </p>
           </div>
 
@@ -182,28 +200,28 @@ export const ServerDownNoticeModal: React.FC = () => {
                 href={discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] active:scale-[0.98] transition-all shadow-lg shadow-[#5865F2]/25 whitespace-nowrap"
+                className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] active:scale-[0.99] transition-colors whitespace-nowrap"
               >
-                <DiscordIcon className="w-5 h-5 shrink-0" />
+                <DiscordIcon className="w-4 h-4 shrink-0" />
                 <span>Join Our Discord</span>
-                <ExternalLink className="w-4 h-4 shrink-0 opacity-90" />
+                <ExternalLink className="w-4 h-4 shrink-0 opacity-85" />
               </a>
             ) : (
               <Link
                 to="/links"
-                onClick={() => setIsOpen(false)}
-                className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] active:scale-[0.98] transition-all shadow-lg shadow-[#5865F2]/25 whitespace-nowrap"
+                onClick={() => setDismissed(true)}
+                className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] active:scale-[0.99] transition-colors whitespace-nowrap"
               >
-                <DiscordIcon className="w-5 h-5 shrink-0" />
+                <DiscordIcon className="w-4 h-4 shrink-0" />
                 <span>Find Us on Discord</span>
-                <ArrowRight className="w-4 h-4 shrink-0 opacity-90" />
+                <ArrowRight className="w-4 h-4 shrink-0 opacity-85" />
               </Link>
             )}
 
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
-              className="px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => setDismissed(true)}
+              className="px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer whitespace-nowrap"
             >
               Continue to Site
             </button>

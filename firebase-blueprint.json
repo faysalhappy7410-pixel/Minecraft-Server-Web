@@ -42,6 +42,30 @@
         "youtubeUrl": { "type": "string", "maxLength": 300 },
         "instagramUrl": { "type": "string", "maxLength": 300 },
         "facebookUrl": { "type": "string", "maxLength": 300 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementType": { "type": "string", "maxLength": 40 },
+        "announcementTitle": { "type": "string", "maxLength": 160 },
+        "announcementMessage": { "type": "string", "maxLength": 600 },
+        "announcementLinkText": { "type": "string", "maxLength": 80 },
+        "announcementLinkUrl": { "type": "string", "maxLength": 300 },
+        "serverDownNoticeEnabled": { "type": "boolean" },
+        "serverDownNoticeTitle": { "type": "string", "maxLength": 120 },
+        "serverDownNoticeMessage": { "type": "string", "maxLength": 500 },
+        "serverDownNoticeReason1Title": { "type": "string", "maxLength": 80 },
+        "serverDownNoticeReason1Desc": { "type": "string", "maxLength": 350 },
+        "serverDownNoticeReason2Title": { "type": "string", "maxLength": 80 },
+        "serverDownNoticeReason2Desc": { "type": "string", "maxLength": 350 },
+        "serverDownNoticeDiscordNote": { "type": "string", "maxLength": 400 },
+        "fundingEnabled": { "type": "boolean" },
+        "fundingTitle": { "type": "string", "maxLength": 120 },
+        "fundingDescription": { "type": "string", "maxLength": 400 },
+        "fundingGoalAmount": { "type": "number" },
+        "fundingCurrentAmount": { "type": "number" },
+        "fundingCurrency": { "type": "string", "maxLength": 12 },
+        "fundingSupportUrl": { "type": "string", "maxLength": 300 },
+        "comebackDateIso": { "type": "string", "maxLength": 60 },
+        "comebackHeading": { "type": "string", "maxLength": 120 },
+        "discordInviteCode": { "type": "string", "maxLength": 64 },
         "published": { "type": "boolean" },
         "updatedAt": { "type": "string", "maxLength": 60 }
       },
@@ -331,6 +355,130 @@
         "createdAt": { "type": "string", "maxLength": 60 }
       },
       "required": ["uid", "eventId", "eventTitle", "eventDate", "eventTime", "createdAt"]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Visitor comeback notification signup (PII restricted to admins only).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 254 },
+        "minecraftUsername": { "type": "string", "maxLength": 16 },
+        "platform": { "type": "string", "enum": ["Java", "Bedrock", "Both"] },
+        "note": { "type": "string", "maxLength": 280 },
+        "createdAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["email", "minecraftUsername", "platform", "note", "createdAt"]
+    },
+    "RoadmapItem": {
+      "title": "RoadmapItem",
+      "description": "Editable comeback milestone displayed in the server roadmap.",
+      "type": "object",
+      "properties": {
+        "phaseLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Planned", "In Progress", "Completed"] },
+        "etaLabel": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["phaseLabel", "title", "description", "status", "etaLabel", "order", "published", "createdAt", "updatedAt"]
+    },
+    "PlayerBadge": {
+      "title": "PlayerBadge",
+      "description": "Admin-awarded player badge or accolade tied to a Minecraft username.",
+      "type": "object",
+      "properties": {
+        "minecraftUsername": { "type": "string", "minLength": 3, "maxLength": 16, "pattern": "^[a-zA-Z0-9_]{3,16}$" },
+        "badgeTitle": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "badgeDescription": { "type": "string", "maxLength": 200 },
+        "iconName": { "type": "string", "enum": ["Trophy", "Crown", "Shield", "Flame", "Hammer", "Star", "Award", "Swords", "Clock", "Sparkles", "Heart", "Medal"] },
+        "tone": { "type": "string", "enum": ["emerald", "amber", "cyan", "rose", "indigo", "slate"] },
+        "awardedDate": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["minecraftUsername", "badgeTitle", "badgeDescription", "iconName", "tone", "awardedDate", "published", "createdAt", "updatedAt"]
+    },
+    "HostingCost": {
+      "title": "HostingCost",
+      "description": "Transparent server hosting cost line item managed by admins.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "billingCycle": { "type": "string", "enum": ["Monthly", "Yearly", "One-Time"] },
+        "note": { "type": "string", "maxLength": 200 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["label", "amount", "currency", "billingCycle", "note", "order", "published", "createdAt", "updatedAt"]
+    },
+    "CommunityPoll": {
+      "title": "CommunityPoll",
+      "description": "Community poll created by admins with 2-6 voting options.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 300 },
+        "options": { "type": "array", "maxItems": 6, "items": { "type": "string", "maxLength": 80 } },
+        "isActive": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["question", "description", "options", "isActive", "published", "createdAt", "updatedAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Single vote cast by a signed-in user (doc ID equals user UID; contains zero PII).",
+      "type": "object",
+      "properties": {
+        "optionIndex": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["optionIndex", "createdAt"]
+    },
+    "PrelaunchClan": {
+      "title": "PrelaunchClan",
+      "description": "Pre-launch clan/team registration submitted by players and approved by admins.",
+      "type": "object",
+      "properties": {
+        "clanName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "clanTag": { "type": "string", "minLength": 2, "maxLength": 6 },
+        "leaderUsername": { "type": "string", "minLength": 3, "maxLength": 16, "pattern": "^[a-zA-Z0-9_]{3,16}$" },
+        "edition": { "type": "string", "enum": ["Java", "Bedrock", "Both"] },
+        "memberEstimate": { "type": "number" },
+        "motto": { "type": "string", "maxLength": 180 },
+        "discordContact": { "type": "string", "maxLength": 60 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["clanName", "clanTag", "leaderUsername", "edition", "memberEstimate", "motto", "discordContact", "approved", "createdAt", "updatedAt"]
+    },
+    "Devlog": {
+      "title": "Devlog",
+      "description": "Short sneak-peek devlog update posted by admins during server pause or updates.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tag": { "type": "string", "enum": ["Sneak Peek", "Devlog", "Map Update", "Rules", "Hosting"] },
+        "dateLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["title", "tag", "dateLabel", "summary", "imageUrl", "order", "published", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -401,6 +549,38 @@
     "/social_links/{linkId}": {
       "schema": "SocialLink",
       "description": "Official social platform links."
+    },
+    "/waitlist/{entryId}": {
+      "schema": "WaitlistEntry",
+      "description": "Comeback notification signups (write-only for visitors, read/delete admin-only)."
+    },
+    "/roadmap_items/{itemId}": {
+      "schema": "RoadmapItem",
+      "description": "Server comeback roadmap milestones managed by admins."
+    },
+    "/player_badges/{badgeId}": {
+      "schema": "PlayerBadge",
+      "description": "Admin-awarded player badges and accolades keyed by document ID and linked to a Minecraft username."
+    },
+    "/hosting_costs/{costId}": {
+      "schema": "HostingCost",
+      "description": "Transparent server hosting cost breakdown items managed by admins."
+    },
+    "/community_polls/{pollId}": {
+      "schema": "CommunityPoll",
+      "description": "Community polls managed by admins."
+    },
+    "/community_polls/{pollId}/votes/{voterUid}": {
+      "schema": "PollVote",
+      "description": "Non-PII vote tallies per signed-in user (one doc per UID)."
+    },
+    "/prelaunch_clans/{clanId}": {
+      "schema": "PrelaunchClan",
+      "description": "Player-submitted pre-launch clans; public reads only approved clans."
+    },
+    "/devlogs/{devlogId}": {
+      "schema": "Devlog",
+      "description": "Short sneak-peek devlog updates posted by admins."
     }
   }
 }

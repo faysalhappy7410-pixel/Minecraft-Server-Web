@@ -25,6 +25,8 @@ import { MinecraftAvatar } from './MinecraftAvatar';
 import { normalizeAssetUrl, FALLBACK_BACKGROUND_URL } from '../lib/assetHelper';
 import { scrollToTop } from './ScrollToTop';
 import { ServerDownNoticeModal } from './ServerDownNoticeModal';
+import { OfflineIndicator } from './OfflineIndicator';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, userProfile, isAdmin, siteSettings, news } = useApp();
@@ -132,8 +134,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   );
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-[#070B10] text-slate-100">
-      {/* Full-Page Minecraft Background with Robust Responsive CSS Properties */}
+    <div className="min-h-screen min-h-[100dvh] flex flex-col relative bg-[#0A0F14] text-slate-100 overflow-x-clip">
+      {/* Full-Page Minecraft Background — Rich Natural Color Grading */}
       <div
         className="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden select-none"
         aria-hidden="true"
@@ -148,7 +150,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               target.src = FALLBACK_BACKGROUND_URL;
             }
           }}
-          className="w-full h-full min-w-full min-h-full object-cover object-center opacity-85 scale-102 saturate-115 contrast-105 absolute inset-0"
+          decoding="async"
+          className="w-full h-full min-w-full min-h-full object-cover object-center opacity-45 scale-105 saturate-[0.72] contrast-[1.01] brightness-[0.74] absolute inset-0"
           style={{
             objectFit: 'cover',
             objectPosition: 'center center',
@@ -158,15 +161,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse at 50% 25%, rgba(7, 11, 16, 0.22) 0%, rgba(7, 11, 16, 0.55) 65%, rgba(7, 11, 16, 0.90) 100%)',
+              'radial-gradient(ellipse at 50% 24%, rgba(10, 15, 20, 0.28) 0%, rgba(10, 15, 20, 0.66) 65%, rgba(10, 15, 20, 0.92) 100%)',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070B10]/35 via-[#070B10]/55 to-[#070B10]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F14]/46 via-[#0A0F14]/60 to-[#0A0F14]/95" />
       </div>
 
       {/* Top Navigation Bar — Clean 3-Zone Navigation Structure */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B10]/85 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-6 lg:px-8 h-20">
+      <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-[#0A0F14]/88 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-8 h-16 sm:h-20">
           {/* Zone 1: Brand Lockup (Proportional Background-Removed Logo + PRO PLAYERS Text, No Border/Container/Glow) */}
           <Link
             to="/"
@@ -174,14 +177,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               setMobileMenuOpen(false);
               scrollToTop(true);
             }}
-            className="flex items-center gap-3.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg"
+            className="flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg min-w-0"
           >
             <ResilientImage
               src={siteSettings.officialLogoUrl}
               alt="PRO PLAYERS Official Logo"
-              className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
+              className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain shrink-0"
             />
-            <span className="font-display text-xl sm:text-2xl font-extrabold tracking-wider text-white group-hover:text-emerald-300 transition-colors">
+            <span className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold tracking-wider text-white group-hover:text-emerald-300 transition-colors">
               PRO PLAYERS
             </span>
           </Link>
@@ -189,7 +192,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           {/* Zone 2: Primary Navigation Links (Home | Information | Community | Links) */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium"
+            className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium"
           >
             {navItems.map((item) => (
               <NavLink
@@ -250,7 +253,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Link
                 to="/login"
                 onClick={() => scrollToTop(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors whitespace-nowrap shrink-0"
               >
                 <UserIcon className="w-3.5 h-3.5" />
                 <span>Sign In / Register</span>
@@ -357,12 +360,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                       setMobileMenuOpen(false);
                       scrollToTop(true);
                     }}
-                    className="text-center px-4 py-2.5 rounded-lg text-sm font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300"
+                    className="text-center px-4 py-2.5 rounded-lg text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-500"
                   >
                     Register
                   </Link>
                 </div>
               )}
+              <PWAInstallButton compact />
             </div>
           </div>
         )}
@@ -481,7 +485,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <main className="relative z-10 flex-1">{children}</main>
 
       {/* Clean Footer with Official Website Logo */}
-      <footer className="relative z-10 border-t border-slate-800/80 bg-[#05080C]/95 mt-20">
+      <footer className="relative z-10 border-t border-slate-800/90 bg-[#080B0E]/96 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800/70">
             <div className="md:col-span-5 space-y-3">
@@ -500,8 +504,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 competitive PvP, creative architecture, and community events.
               </p>
               <p className="text-xs text-slate-400">
-                Free hosting: the server may sometimes be offline. Not an official Minecraft service;
-                not approved by or associated with Mojang or Microsoft.
+                Not an official Minecraft service; not approved by or associated with Mojang or
+                Microsoft.
               </p>
             </div>
 
@@ -538,19 +542,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 Server Endpoints
               </h2>
               <div className="space-y-2 text-xs font-mono tabular-nums text-slate-200 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-slate-400">Java IP:</span>
-                  <span className="text-emerald-300 font-semibold">
+                  <span className="text-emerald-300 font-semibold break-all">
                     {siteSettings.javaHost}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-slate-400">Bedrock IP &amp; Port:</span>
-                  <span className="text-cyan-300 font-semibold">
+                  <span className="text-cyan-300 font-semibold break-all">
                     {siteSettings.bedrockHost} · Port {siteSettings.bedrockPort || 19132}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80">
                   <span className="text-slate-400">Crossplay:</span>
                   <span className="text-slate-200">GeyserMC / Floodgate ({siteSettings.minecraftVersion})</span>
                 </div>
@@ -570,7 +574,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>© {new Date().getFullYear()} PRO PLAYERS Community. All rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <p>© {new Date().getFullYear()} PRO PLAYERS Community. All rights reserved.</p>
+              <PWAInstallButton />
+            </div>
             <div className="flex items-center gap-4">
               {user ? (
                 <Link to="/profile" onClick={() => scrollToTop(true)} className="hover:text-white transition-colors">
@@ -600,7 +607,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
-      {/* Temporary Server Down Notice Popup on Website Entry */}
+      {/* Offline status indicator */}
+      <OfflineIndicator />
+
+      {/* Temporary Server Down Notice Popup on Website Entry (Admin-Controlled) */}
       <ServerDownNoticeModal />
     </div>
   );

@@ -3,6 +3,7 @@ import { Navigate, Link, useNavigate } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
 import {
   AlertCircle,
+  Award,
   CheckCircle2,
   ExternalLink,
   LogOut,
@@ -24,9 +25,15 @@ import { useApp } from '../context/AppContext';
 import { ResilientImage } from '../components/ResilientImage';
 import { MinecraftAvatar } from '../components/MinecraftAvatar';
 import { UserProfile } from '../types/cms';
+import {
+  BADGE_TONE_CLASSES,
+  getBadgesForUsername,
+  renderBadgeIcon,
+} from '../lib/badgeUtils';
 
 export const ProfilePage: React.FC = () => {
-  const { user, userProfile, isAdmin, authLoading, siteSettings, refreshUserProfile } = useApp();
+  const { user, userProfile, isAdmin, authLoading, siteSettings, refreshUserProfile, playerBadges } =
+    useApp();
   const navigate = useNavigate();
 
   const [firstName, setFirstName] = useState('');
@@ -530,6 +537,51 @@ export const ProfilePage: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Earned / Admin-Awarded Badges */}
+          <div className="rounded-2xl bg-slate-900/85 border border-slate-800 p-6 space-y-3">
+            <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>Your Badges &amp; Accolades</span>
+            </h2>
+            {(() => {
+              const myBadges = getBadgesForUsername(
+                playerBadges,
+                userProfile?.minecraftUsername || minecraftUsername
+              );
+              if (myBadges.length === 0) {
+                return (
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    No badges awarded yet. Server staff award badges manually for event wins,
+                    builds, challenges, and community contributions.
+                  </p>
+                );
+              }
+              return (
+                <div className="flex flex-wrap gap-2">
+                  {myBadges.map((badge) => {
+                    const toneStyle = BADGE_TONE_CLASSES[badge.tone] || BADGE_TONE_CLASSES.emerald;
+                    return (
+                      <div
+                        key={badge.id}
+                        title={
+                          [badge.badgeDescription, badge.awardedDate ? `Awarded: ${badge.awardedDate}` : '']
+                            .filter(Boolean)
+                            .join(' • ') || badge.badgeTitle
+                        }
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold ${toneStyle.chip}`}
+                      >
+                        <span className={toneStyle.icon}>
+                          {renderBadgeIcon(badge.iconName, 'w-3.5 h-3.5')}
+                        </span>
+                        <span>{badge.badgeTitle}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>

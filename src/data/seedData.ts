@@ -54,7 +54,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   themeReferenceUrl: THEME_REFERENCE_ASSET,
   backgroundImageUrl: THEME_REFERENCE_ASSET,
   primaryColor: '#10b981',
-  secondaryColor: '#06b6d4',
+  secondaryColor: '#22d3ee',
   javaHost: 'play.proplayers.gg',
   javaPort: 25565,
   bedrockHost: 'bedrock.proplayers.gg',
@@ -71,6 +71,29 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'Java & Bedrock (1.20.4 – 1.21.x) unified realms are online! Join our Saturday Colosseum Tournament at 18:00 UTC or explore the new realm warps.',
   announcementLinkText: 'View Community Hub',
   announcementLinkUrl: '/community',
+  serverDownNoticeEnabled: true,
+  serverDownNoticeTitle: 'Server Is Temporarily Down',
+  serverDownNoticeMessage:
+    'Hey everyone — the PRO PLAYERS Minecraft server is on a short pause right now.',
+  serverDownNoticeReason1Title: 'Player Shortage',
+  serverDownNoticeReason1Desc:
+    "With fewer active players online lately, we've paused the realms until the community is ready to jump back in together.",
+  serverDownNoticeReason2Title: 'Insufficient Funding',
+  serverDownNoticeReason2Desc:
+    "Keeping our crossplay server running requires ongoing hosting funds that we currently don't have enough to cover.",
+  serverDownNoticeDiscordNote:
+    'Want comeback updates, have questions, or want to play with us when we reopen? Connect with our team anytime on our official Discord server!',
+  fundingEnabled: false,
+  fundingTitle: 'Support PRO PLAYERS Hosting',
+  fundingDescription:
+    'We do not collect payments directly on the website. If you want to help fund hosting, ask questions, or join us when the server reopens, please reach out to our team on Discord.',
+  fundingGoalAmount: 0,
+  fundingCurrentAmount: 0,
+  fundingCurrency: 'USD',
+  fundingSupportUrl: '',
+  comebackDateIso: '',
+  comebackHeading: 'Next Season Comeback Countdown',
+  discordInviteCode: '',
   customizedCollections: {},
   published: true,
   updatedAt: NOW_ISO,
@@ -557,7 +580,7 @@ export const SEED_FAQS: FaqItem[] = [
     id: 'faq_1',
     question: 'Why does the server status sometimes show Offline?',
     answer:
-      'PRO PLAYERS utilizes free community hosting. To conserve resources when no players are active, the server may occasionally enter standby or offline mode. Check our Discord #server-status channel to request a wake-up or see scheduled maintenance windows.',
+      'PRO PLAYERS runs on dedicated paid hosting. If the server status shows Offline, it is either temporarily paused or undergoing scheduled maintenance and updates. Check our Discord #server-status channel for the latest live updates and announcements.',
     category: 'Hosting & Status',
     order: 1,
     published: true,
@@ -1096,7 +1119,7 @@ export const SEED_NEWS: NewsArticleItem[] = [
     summary:
       'Welcome to Season IV of PRO PLAYERS! Explore the newly opened Obsidian PvP Colosseum, updated Geyser crossplay support for 1.21.x, and our brand-new community portal.',
     content:
-      'Welcome to Season IV on PRO PLAYERS!\n\nOur build and technical teams have spent the past month preparing our largest quality-of-life update yet:\n\n1. Subterranean Obsidian Colosseum: Accessible via /warp arena, featuring dedicated 1v1 duel queues and spectator balconies.\n2. Java & Bedrock 1.21.x Parity: Updated Geyser and Floodgate bridges ensure lower latency for mobile and console Bedrock players connecting on port 19132.\n3. Expanded Land Claim Blocks: Active survival players now earn +25% bonus claim blocks per hour of active building.\n\nRemember that because we utilize free hosting, if the server is ever in standby mode, simply ping our automated wake-up channel on Discord!',
+      'Welcome to Season IV on PRO PLAYERS!\n\nOur build and technical teams have spent the past month preparing our largest quality-of-life update yet:\n\n1. Subterranean Obsidian Colosseum: Accessible via /warp arena, featuring dedicated 1v1 duel queues and spectator balconies.\n2. Java & Bedrock 1.21.x Parity: Updated Geyser and Floodgate bridges ensure lower latency for mobile and console Bedrock players connecting on port 19132.\n3. Expanded Land Claim Blocks: Active survival players now earn +25% bonus claim blocks per hour of active building.\n\nFollow our official Discord server for live announcements, maintenance schedules, and community events!',
     imageUrl: BUILD_ARENA_ASSET,
     published: true,
     createdAt: NOW_ISO,
@@ -1141,7 +1164,7 @@ export const SEED_SOCIAL_LINKS: SocialLinkItem[] = [
     label: 'Official PRO PLAYERS Discord',
     url: 'https://discord.gg/proplayers',
     description:
-      'Our primary community hub! Join for live server wake-up requests, voice channels, tournament signups, support tickets, and trading.',
+      'Our primary community hub! Join for official server updates, announcements, voice channels, tournament signups, support tickets, and trading.',
     colorHex: '#5865F2',
     isPrimary: true,
     order: 1,

@@ -1,13 +1,114 @@
 @import "tailwindcss";
 
+/* Refined balanced obsidian & Minecraft-inspired palette (lively yet easy on the eyes) */
+@theme {
+  --color-slate-950: #0A0F14;
+  --color-slate-900: #111821;
+  --color-slate-800: #1D2835;
+  --color-slate-700: #2B3B4D;
+  --color-slate-600: #45586E;
+  --color-slate-500: #6C8198;
+  --color-slate-400: #96AABF;
+  --color-slate-300: #C2D0DE;
+  --color-slate-200: #E0E7EF;
+  --color-slate-100: #F2F5F8;
+
+  --color-emerald-300: #64D6B2;
+  --color-emerald-400: #34C396;
+  --color-emerald-500: #1AA67B;
+  --color-emerald-600: #148A66;
+  --color-emerald-700: #0F6E51;
+  --color-emerald-800: #0B543E;
+  --color-emerald-900: #0A3E2F;
+  --color-emerald-950: #072920;
+
+  --color-cyan-300: #75D4E6;
+  --color-cyan-400: #44BCD4;
+  --color-cyan-500: #249EB8;
+  --color-cyan-600: #1D8096;
+  --color-cyan-900: #17414D;
+  --color-cyan-950: #0C2A33;
+
+  --color-sky-300: #85C7EB;
+  --color-sky-400: #52A8D8;
+  --color-sky-500: #328EC2;
+
+  --color-amber-200: #F5DCA0;
+  --color-amber-300: #F0C66B;
+  --color-amber-400: #E3AE42;
+  --color-amber-500: #D19428;
+  --color-amber-600: #B37B1E;
+  --color-amber-700: #8C5F18;
+  --color-amber-800: #694712;
+  --color-amber-900: #4A310D;
+  --color-amber-950: #2B1C08;
+
+  --color-yellow-300: #F0D975;
+  --color-yellow-400: #E3C246;
+  --color-yellow-500: #CAA62E;
+  --color-yellow-950: #2B220A;
+
+  --color-orange-300: #F2B582;
+  --color-orange-400: #E39252;
+  --color-orange-500: #CE7633;
+  --color-orange-600: #B05F24;
+
+  --color-red-300: #F0A3A8;
+  --color-red-400: #E0757C;
+  --color-red-500: #CB525A;
+  --color-red-600: #AD3E46;
+  --color-red-900: #4C1B1F;
+  --color-red-950: #2B1012;
+
+  --color-rose-300: #F0A3B0;
+  --color-rose-400: #E07589;
+  --color-rose-500: #CC526A;
+  --color-rose-600: #AE3E54;
+  --color-rose-900: #4D1924;
+  --color-rose-950: #2B0F16;
+
+  --color-purple-300: #CCB0EE;
+  --color-purple-400: #AF88DE;
+  --color-purple-500: #9364CC;
+  --color-purple-600: #7B4CB3;
+  --color-purple-900: #331D4F;
+  --color-purple-950: #1F1130;
+
+  --color-indigo-100: #E0E5F5;
+  --color-indigo-200: #C4CEEC;
+  --color-indigo-300: #A0AEE0;
+  --color-indigo-400: #7E8ED4;
+  --color-indigo-500: #6171BF;
+  --color-indigo-600: #4D5BA3;
+  --color-indigo-900: #232A52;
+  --color-indigo-950: #151A33;
+
+  --color-violet-300: #BEB0EA;
+  --color-violet-600: #6F53BA;
+
+  --color-teal-300: #6FD4C7;
+  --color-teal-400: #3FBAA9;
+  --color-teal-500: #279E8E;
+  --color-teal-900: #14423C;
+  --color-teal-950: #0C2925;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: #0A0F14;
   }
 
   :root {
-    --brand-primary: #10b981;
-    --brand-secondary: #06b6d4;
+    --brand-primary: #10B981;
+    --brand-secondary: #22D3EE;
+    --surface-base: #0A0F14;
+    --surface-card: #111923;
+    --surface-elevated: #182330;
+    --border-subtle: #243344;
     --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -15,9 +116,12 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #070B10;
-    color: #F8FAFC;
-    overflow-x: hidden;
+    background-color: #0A0F14;
+    color: #F4F7FA;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -33,7 +137,7 @@
 @keyframes categoryContentEnter {
   0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.985);
+    transform: translateY(10px) scale(0.99);
   }
   100% {
     opacity: 1;
@@ -58,7 +162,7 @@
 @keyframes modalPopEnter {
   0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: translateY(14px) scale(0.97);
   }
   100% {
     opacity: 1;
@@ -71,7 +175,7 @@
 }
 
 .animate-modal-pop {
-  animation: modalPopEnter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPopEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: opacity, transform;
 }
 

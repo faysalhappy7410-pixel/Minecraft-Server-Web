@@ -38,6 +38,11 @@ import { MinecraftAvatar } from '../components/MinecraftAvatar';
 import { CommunityEventsCalendar } from '../components/CommunityEventsCalendar';
 import { PlayerProfileModal } from '../components/PlayerProfileModal';
 import { LeaderboardSection } from '../components/LeaderboardSection';
+import { DiscordCommunityCard } from '../components/DiscordCommunityCard';
+import { getBadgesForUsername } from '../lib/badgeUtils';
+import { CommunityPollsSection } from '../components/CommunityPollsSection';
+import { PrelaunchClansSection } from '../components/PrelaunchClansSection';
+import { MiniDevlogsSection } from '../components/MiniDevlogsSection';
 
 
 export const CommunityPage: React.FC = () => {
@@ -52,6 +57,7 @@ export const CommunityPage: React.FC = () => {
     events,
     news,
     rules,
+    playerBadges,
   } = useApp();
 
   const connectedDiscordUrl =
@@ -104,6 +110,7 @@ export const CommunityPage: React.FC = () => {
 
   // Build safe public player profiles dynamically from live Firestore data (current user, staff, and leaderboard players)
   // Strictly excludes private email addresses and internal role fields!
+  // Badges come strictly from admin-awarded /player_badges documents.
   const featuredPublicProfiles: PublicPlayerProfile[] = [
     ...(userProfile
       ? [
@@ -117,7 +124,9 @@ export const CommunityPage: React.FC = () => {
             discordUsername: userProfile.discordUsername,
             instagramUrl: userProfile.instagramUrl,
             facebookUrl: userProfile.facebookUrl,
-            badges: ['Verified Player', 'Community Member'],
+            badges: getBadgesForUsername(playerBadges, userProfile.minecraftUsername).map(
+              (b) => b.badgeTitle
+            ),
           },
         ]
       : []),
@@ -130,7 +139,9 @@ export const CommunityPage: React.FC = () => {
         avatarUrl: member.avatarUrl,
         bio: member.bio,
         discordUsername: member.discordHandle,
-        badges: [member.roleTitle, 'Official Staff'],
+        badges: getBadgesForUsername(playerBadges, member.minecraftUsername).map(
+          (b) => b.badgeTitle
+        ),
       })),
     ...leaderboards
       .filter(
@@ -143,7 +154,9 @@ export const CommunityPage: React.FC = () => {
         uid: `lb_${entry.id}`,
         minecraftUsername: entry.minecraftUsername,
         bio: `${entry.category} Rank #${entry.rank} (${entry.statValue} ${entry.statLabel})`,
-        badges: [`${entry.category} #${entry.rank}`],
+        badges: getBadgesForUsername(playerBadges, entry.minecraftUsername).map(
+          (b) => b.badgeTitle
+        ),
       })),
   ].slice(0, 4);
 
@@ -375,7 +388,7 @@ export const CommunityPage: React.FC = () => {
                     href={connectedDiscordUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] transition-colors shadow-lg"
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-[#4E59BD] hover:bg-[#5865F2] transition-colors"
                   >
                     <MessageSquare className="w-5 h-5" />
                     <span>Join Official PRO PLAYERS Discord</span>
@@ -463,7 +476,19 @@ export const CommunityPage: React.FC = () => {
             </div>
           </div>
         </div>
+        <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+          <DiscordCommunityCard />
+        </div>
       </section>
+
+      {/* Community Polls & Voting (renders when published polls exist) */}
+      <CommunityPollsSection />
+
+      {/* Pre-Launch Clans & Squad Sign-Up */}
+      <PrelaunchClansSection />
+
+      {/* Mini Devlogs & Sneak Peeks (renders when published devlogs exist) */}
+      <MiniDevlogsSection />
 
       {/* 4. Interactive Community Events Calendar & Fair-Play Rules Showcase */}
       <section aria-labelledby="events-heading" className="space-y-8">

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AlertCircle,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -29,6 +28,12 @@ import { ResilientImage } from '../components/ResilientImage';
 import { MinecraftAvatar } from '../components/MinecraftAvatar';
 import { PlayerProfileModal } from '../components/PlayerProfileModal';
 import { LeaderboardSection } from '../components/LeaderboardSection';
+import { FundingGoalCard } from '../components/FundingGoalCard';
+import { ComebackRoadmapSection } from '../components/ComebackRoadmapSection';
+import { DiscordCommunityCard } from '../components/DiscordCommunityCard';
+import { ComebackWaitlistSection } from '../components/ComebackWaitlistSection';
+import { SeasonMemoriesSection } from '../components/SeasonMemoriesSection';
+import { HostingCostBreakdownSection } from '../components/HostingCostBreakdownSection';
 
 type CopyTarget =
   | 'hero-java'
@@ -146,7 +151,7 @@ export const HomePage: React.FC = () => {
                 <ResilientImage
                   src={siteSettings.officialLogoUrl}
                   alt="PRO PLAYERS Official Website Logo"
-                  className="w-72 sm:w-88 lg:w-[26rem] h-auto object-contain mx-auto select-none"
+                  className="w-48 sm:w-72 lg:w-[24rem] max-w-full h-auto object-contain mx-auto select-none"
                 />
 
                 <div className="space-y-1.5">
@@ -159,29 +164,29 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="font-display text-xl sm:text-2xl font-semibold text-slate-100 leading-snug max-w-2xl">
+              <p className="font-display text-lg sm:text-2xl font-semibold text-slate-100 leading-snug max-w-2xl">
                 {siteSettings.tagline}
               </p>
 
-              <p className="text-base text-slate-200 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
                 {siteSettings.description}
               </p>
 
               {/* Primary Action Controls: Large Copy Java IP + Large Join Discord */}
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
                 <button
                   type="button"
                   onClick={() => copyToClipboard(javaIpOnly, 'hero-java')}
-                  className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-lg cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors cursor-pointer max-w-full break-all sm:break-normal"
                 >
                   {copiedTarget === 'hero-java' ? (
                     <>
-                      <Check className="w-5 h-5" />
+                      <Check className="w-5 h-5 shrink-0" />
                       <span>Copied IP! ({javaIpOnly})</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-5 h-5" />
+                      <Copy className="w-5 h-5 shrink-0" />
                       <span>Copy Java IP: {javaIpOnly}</span>
                     </>
                   )}
@@ -192,18 +197,12 @@ export const HomePage: React.FC = () => {
                     href={connectedDiscordUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] transition-colors shadow-lg whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base font-bold text-white bg-[#4E59BD] hover:bg-[#5865F2] transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     <span>Join Discord</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4 shrink-0" />
                   </a>
                 )}
-              </div>
-
-              {/* Explicit Free Hosting Notice */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-300">
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Free hosting: the server may sometimes be offline.</span>
               </div>
             </div>
 
@@ -217,7 +216,7 @@ export const HomePage: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070B10] via-[#070B10]/30 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-slate-200">
+                  <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs text-slate-200">
                     <span className="font-semibold">PRO PLAYERS Crossplay Realm</span>
                     <span className="font-mono text-emerald-300">{siteSettings.minecraftVersion}</span>
                   </div>
@@ -263,6 +262,21 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Comeback Countdown & Roadmap (renders when target date or roadmap items exist) */}
+      <ComebackRoadmapSection />
+
+      {/* Monthly Hosting Funding Transparency Card */}
+      <FundingGoalCard />
+
+      {/* Transparent Hosting Cost Breakdown (renders when admin adds items) */}
+      <HostingCostBreakdownSection />
+
+      {/* Live Discord Member Counter / Community Invite Card */}
+      <DiscordCommunityCard />
+
+      {/* Comeback Notification Waitlist Signup */}
+      <ComebackWaitlistSection />
 
       {/* Unified Server Online Status + Separate Java & Bedrock Connection Cards */}
       <section aria-labelledby="live-status-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -344,7 +358,7 @@ export const HomePage: React.FC = () => {
               ) : (
                 <>
                   <WifiOff className="w-4 h-4 text-amber-400" />
-                  <span>OFFLINE / STANDBY</span>
+                  <span>SERVER OFFLINE</span>
                 </>
               )}
             </div>
@@ -383,12 +397,12 @@ export const HomePage: React.FC = () => {
           {/* Java Connection Card: ONLY Java IP Address + 1-Click Copy IP (No Port Shown) */}
           <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
                     <Server className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold text-white">
                       Java Edition Connection
                     </h3>
@@ -397,15 +411,15 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 shrink-0">
                   Java Edition
                 </span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-400 mb-1">Java Server IP Address</div>
-                  <div className="font-mono text-base sm:text-lg font-bold text-emerald-300 select-all">
+                  <div className="font-mono text-base sm:text-lg font-bold text-emerald-300 select-all break-all">
                     {javaIpOnly}
                   </div>
                 </div>
@@ -430,9 +444,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span>Enter the IP above directly in Multiplayer &rarr; Add Server</span>
-              <Link to="/information" className="text-emerald-400 hover:text-emerald-300 font-semibold">
+              <Link to="/information" className="text-emerald-400 hover:text-emerald-300 font-semibold shrink-0">
                 Java Guide &rarr;
               </Link>
             </div>
@@ -441,12 +455,12 @@ export const HomePage: React.FC = () => {
           {/* Bedrock Connection Card: Shows BOTH Bedrock IP AND Bedrock Port with 1-Click Copy Button for EACH */}
           <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
                     <Smartphone className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold text-white">
                       Bedrock Edition Connection
                     </h3>
@@ -455,17 +469,17 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 shrink-0">
                   Bedrock / Geyser
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 {/* Bedrock IP Box + 1-Click Copy Button */}
-                <div className="sm:col-span-7 p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
+                <div className="sm:col-span-7 p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs text-slate-400 mb-1">Bedrock IP Address</div>
-                    <div className="font-mono text-sm sm:text-base font-bold text-cyan-300 truncate select-all">
+                    <div className="font-mono text-sm sm:text-base font-bold text-cyan-300 break-all select-all">
                       {bedrockIp}
                     </div>
                   </div>
@@ -489,8 +503,8 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 {/* Bedrock Port Box + 1-Click Copy Button */}
-                <div className="sm:col-span-5 p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between gap-3">
-                  <div>
+                <div className="sm:col-span-5 p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <div className="text-xs text-slate-400 mb-1">Bedrock Port</div>
                     <div className="font-mono text-sm sm:text-base font-bold text-slate-100 tabular-nums select-all">
                       {bedrockPort}
@@ -517,7 +531,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span>Enter both the Bedrock IP and Port ({bedrockPort}) when adding server</span>
               <Link to="/information" className="text-cyan-400 hover:text-cyan-300 font-semibold">
                 Bedrock Guide &rarr;
@@ -609,6 +623,9 @@ export const HomePage: React.FC = () => {
           subtitle="Track verified top players across competitive categories, extreme challenge conquerors, and seasonal hall of famers. Click any card to inspect full profile & proof."
         />
       </section>
+
+      {/* Legacy Season Memories & Hall of Fame Archive */}
+      <SeasonMemoriesSection />
 
       {/* Essential Commands & Server Rules Quick Reference on Home */}
       <section

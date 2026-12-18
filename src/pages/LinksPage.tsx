@@ -62,25 +62,18 @@ export const LinksPage: React.FC = () => {
         <ResilientImage
           src={siteSettings.officialLogoUrl}
           alt="PRO PLAYERS Official Logo"
-          className="w-24 h-24 object-contain shrink-0 mix-blend-lighten drop-shadow-[0_0_18px_rgba(168,85,247,0.7)]"
+          className="w-24 h-24 object-contain shrink-0"
         />
       </div>
 
-      {/* Primary Featured Card: Discord (#5865F2) */}
+      {/* Primary Featured Card: Discord */}
       {primaryDiscord && isValidExternalUrl(primaryDiscord.url) && (
         <section aria-labelledby="discord-primary-heading">
-          <div
-            className="rounded-2xl p-6 sm:p-8 border shadow-2xl transition-transform"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(88, 101, 242, 0.22) 0%, rgba(15, 23, 42, 0.92) 100%)',
-              borderColor: '#5865F2',
-            }}
-          >
+          <div className="rounded-2xl p-6 sm:p-8 border border-[#5865F2]/35 bg-[#12171D]/95">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-300">
-                  <MessageSquare className="w-4 h-4 text-[#5865F2]" />
+                  <MessageSquare className="w-4 h-4 text-[#7D89B8]" />
                   <span>Primary Community Hub · Discord</span>
                 </div>
                 <h2
@@ -89,10 +82,10 @@ export const LinksPage: React.FC = () => {
                 >
                   {primaryDiscord.label}
                 </h2>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {primaryDiscord.description}
                 </p>
-                <p className="text-xs font-mono text-indigo-200/90 break-all">
+                <p className="text-xs font-mono text-indigo-200/80 break-all">
                   {primaryDiscord.url}
                 </p>
               </div>
@@ -101,8 +94,7 @@ export const LinksPage: React.FC = () => {
                 href={primaryDiscord.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-bold text-white transition-opacity hover:opacity-95 shadow-lg whitespace-nowrap shrink-0"
-                style={{ backgroundColor: '#5865F2' }}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white transition-colors bg-[#4E59BD] hover:bg-[#5865F2] whitespace-nowrap shrink-0"
               >
                 <span>Join Discord Now</span>
                 <ExternalLink className="w-4 h-4" />
@@ -131,7 +123,7 @@ export const LinksPage: React.FC = () => {
             No additional social links are currently configured.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {secondaryLinks.map((link) => (
               <a
                 key={link.id}
@@ -161,8 +153,8 @@ export const LinksPage: React.FC = () => {
                   <p className="text-sm text-slate-300 leading-relaxed">{link.description}</p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400 group-hover:text-emerald-300">
-                  <span className="truncate max-w-[200px] font-mono text-slate-400">
+                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs font-semibold text-emerald-400 group-hover:text-emerald-300">
+                  <span className="truncate min-w-0 flex-1 font-mono text-slate-400">
                     {link.url.replace(/^https?:\/\//, '')}
                   </span>
                   <span className="inline-flex items-center gap-1 shrink-0">

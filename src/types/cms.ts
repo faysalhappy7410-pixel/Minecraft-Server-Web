@@ -53,8 +53,55 @@ export interface SiteSettings {
   announcementMessage?: string;
   announcementLinkText?: string;
   announcementLinkUrl?: string;
+  // Admin-controlled Server Down Popup
+  serverDownNoticeEnabled?: boolean;
+  serverDownNoticeTitle?: string;
+  serverDownNoticeMessage?: string;
+  serverDownNoticeReason1Title?: string;
+  serverDownNoticeReason1Desc?: string;
+  serverDownNoticeReason2Title?: string;
+  serverDownNoticeReason2Desc?: string;
+  serverDownNoticeDiscordNote?: string;
+  // Server Funding / Donation Goal Tracker
+  fundingEnabled?: boolean;
+  fundingTitle?: string;
+  fundingDescription?: string;
+  fundingGoalAmount?: number;
+  fundingCurrentAmount?: number;
+  fundingCurrency?: string;
+  fundingSupportUrl?: string;
+  // Server Comeback Countdown & Discord Widget
+  comebackDateIso?: string;
+  comebackHeading?: string;
+  discordInviteCode?: string;
   customizedCollections?: Record<string, boolean>;
   published: boolean;
+  updatedAt: string;
+}
+
+export type WaitlistPlatform = 'Java' | 'Bedrock' | 'Both';
+
+export interface WaitlistEntryItem {
+  id: string;
+  email: string;
+  minecraftUsername: string;
+  platform: WaitlistPlatform;
+  note: string;
+  createdAt: string;
+}
+
+export type RoadmapStatus = 'Planned' | 'In Progress' | 'Completed';
+
+export interface RoadmapItem {
+  id: string;
+  phaseLabel: string;
+  title: string;
+  description: string;
+  status: RoadmapStatus;
+  etaLabel: string;
+  order: number;
+  published: boolean;
+  createdAt: string;
   updatedAt: string;
 }
 
@@ -191,6 +238,96 @@ export interface LeaderboardEntryItem {
   videoUrl?: string;
   challengeTitle?: string;
   challengeDescription?: string;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type PlayerBadgeTone = 'emerald' | 'amber' | 'cyan' | 'rose' | 'indigo' | 'slate';
+
+export type PlayerBadgeIcon =
+  | 'Trophy'
+  | 'Crown'
+  | 'Shield'
+  | 'Flame'
+  | 'Hammer'
+  | 'Star'
+  | 'Award'
+  | 'Swords'
+  | 'Clock'
+  | 'Sparkles'
+  | 'Heart'
+  | 'Medal';
+
+export interface PlayerBadgeItem {
+  id: string;
+  minecraftUsername: string;
+  badgeTitle: string;
+  badgeDescription: string;
+  iconName: PlayerBadgeIcon;
+  tone: PlayerBadgeTone;
+  awardedDate: string;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HostingCostItem {
+  id: string;
+  label: string;
+  amount: number;
+  currency: string;
+  billingCycle: 'Monthly' | 'Yearly' | 'One-Time';
+  note: string;
+  order: number;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CommunityPollItem {
+  id: string;
+  question: string;
+  description: string;
+  options: string[];
+  isActive: boolean;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PollVoteItem {
+  id: string;
+  optionIndex: number;
+  createdAt: string;
+}
+
+export type ClanEdition = 'Java' | 'Bedrock' | 'Both';
+
+export interface PrelaunchClanItem {
+  id: string;
+  clanName: string;
+  clanTag: string;
+  leaderUsername: string;
+  edition: ClanEdition;
+  memberEstimate: number;
+  motto: string;
+  discordContact: string;
+  approved: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type DevlogTag = 'Sneak Peek' | 'Devlog' | 'Map Update' | 'Rules' | 'Hosting';
+
+export interface DevlogItem {
+  id: string;
+  title: string;
+  tag: DevlogTag;
+  dateLabel: string;
+  summary: string;
+  imageUrl: string;
+  order: number;
   published: boolean;
   createdAt: string;
   updatedAt: string;

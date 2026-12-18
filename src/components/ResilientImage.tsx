@@ -45,6 +45,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       className={`w-full h-full object-cover object-center ${className}`}
       style={{ objectFit: 'cover', objectPosition: 'center', ...style }}
       loading="lazy"
+      decoding="async"
     />
   );
 };

@@ -27,6 +27,11 @@ import { normalizeLeaderboardCategory } from '../data/seedData';
 import { CATEGORY_STYLES } from './LeaderboardSection';
 import { useApp } from '../context/AppContext';
 import { MinecraftAvatar } from './MinecraftAvatar';
+import {
+  BADGE_TONE_CLASSES,
+  getBadgesForUsername,
+  renderBadgeIcon,
+} from '../lib/badgeUtils';
 
 interface PlayerProfileModalProps {
   entry: LeaderboardEntryItem | null;
@@ -52,7 +57,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
 }
 
 export const PlayerProfileModal: React.FC<PlayerProfileModalProps> = ({ entry, onClose }) => {
-  const { leaderboards, staff, userProfile } = useApp();
+  const { leaderboards, staff, userProfile, playerBadges } = useApp();
   const [copiedUsername, setCopiedUsername] = useState(false);
   const [isPlayingVideo, setIsPlayingVideo] = useState(Boolean(entry?.videoUrl));
   const [playerBuilds, setPlayerBuilds] = useState<GalleryItem[]>([]);
@@ -191,55 +196,41 @@ export const PlayerProfileModal: React.FC<PlayerProfileModalProps> = ({ entry, o
       onClick={onClose}
     >
       <div
-        className={`max-w-2xl w-full my-8 rounded-3xl overflow-hidden shadow-2xl transition-all border ${
+        className={`max-w-2xl w-full my-8 rounded-2xl overflow-hidden shadow-2xl transition-all border bg-[#12171D] ${
           canonicalCat === 'PvP Masters'
-            ? 'bg-gradient-to-b from-[#180a0a] via-[#100d14] to-[#070b10] border-red-500/50 shadow-red-500/15'
+            ? 'border-red-500/35'
             : canonicalCat === 'Challengers'
-              ? 'bg-gradient-to-b from-[#1b1029] via-[#0e121d] to-[#070b10] border-purple-500/50 shadow-purple-500/20'
+              ? 'border-purple-500/35'
               : canonicalCat === 'Builders'
-                ? 'bg-gradient-to-b from-[#081820] via-[#0b121b] to-[#070b10] border-cyan-500/50 shadow-cyan-500/15'
+                ? 'border-cyan-500/35'
                 : canonicalCat === 'Mini-Game Champions'
-                  ? 'bg-gradient-to-b from-[#181608] via-[#0f1118] to-[#070b10] border-yellow-500/50 shadow-yellow-500/15'
+                  ? 'border-yellow-500/35'
                   : canonicalCat === 'Event Winners'
-                    ? 'bg-gradient-to-b from-[#181308] via-[#101018] to-[#070b10] border-amber-500/50 shadow-amber-500/15'
+                    ? 'border-amber-500/35'
                     : canonicalCat === 'Most Play Time'
-                      ? 'bg-gradient-to-b from-[#120d24] via-[#0d101a] to-[#070b10] border-indigo-500/50 shadow-indigo-500/20'
-                      : 'bg-gradient-to-b from-[#081816] via-[#0a1218] to-[#070b10] border-teal-500/50 shadow-teal-500/15'
+                      ? 'border-indigo-500/35'
+                      : 'border-teal-500/35'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Banner */}
         <div
-          className={`relative p-6 sm:p-8 flex items-start justify-between border-b ${
+          className={`relative p-6 sm:p-8 flex items-start justify-between border-b bg-[#0E1318] ${
             canonicalCat === 'PvP Masters'
-              ? 'bg-gradient-to-r from-red-600/30 via-orange-600/20 to-slate-900 border-red-500/35'
+              ? 'border-red-500/25'
               : canonicalCat === 'Challengers'
-                ? 'bg-gradient-to-r from-purple-600/35 via-amber-600/25 to-slate-900 border-purple-500/35'
+                ? 'border-purple-500/25'
                 : canonicalCat === 'Builders'
-                  ? 'bg-gradient-to-r from-cyan-600/30 via-sky-600/20 to-slate-900 border-cyan-500/35'
+                  ? 'border-cyan-500/25'
                   : canonicalCat === 'Mini-Game Champions'
-                    ? 'bg-gradient-to-r from-yellow-600/30 via-amber-600/20 to-slate-900 border-yellow-500/35'
+                    ? 'border-yellow-500/25'
                     : canonicalCat === 'Event Winners'
-                      ? 'bg-gradient-to-r from-amber-600/30 via-orange-600/20 to-slate-900 border-amber-500/35'
+                      ? 'border-amber-500/25'
                       : canonicalCat === 'Most Play Time'
-                        ? 'bg-gradient-to-r from-indigo-600/35 via-violet-600/25 to-slate-900 border-indigo-500/35'
-                        : 'bg-gradient-to-r from-teal-600/30 via-emerald-600/20 to-slate-900 border-teal-500/35'
+                        ? 'border-indigo-500/25'
+                        : 'border-teal-500/25'
           }`}
         >
-          {/* Subtle Background Glow Accent */}
-          <div
-            className={`absolute top-0 right-1/4 w-72 h-32 rounded-full blur-3xl pointer-events-none ${
-              canonicalCat === 'PvP Masters'
-                ? 'bg-red-500/25'
-                : canonicalCat === 'Challengers'
-                  ? 'bg-purple-500/30'
-                  : canonicalCat === 'Builders'
-                    ? 'bg-cyan-500/20'
-                    : canonicalCat === 'Most Play Time'
-                      ? 'bg-indigo-500/25'
-                      : 'bg-amber-500/20'
-            }`}
-          />
 
           <div className="relative flex flex-col sm:flex-row sm:items-center gap-5 min-w-0">
             <div className="relative shrink-0">
@@ -563,53 +554,52 @@ export const PlayerProfileModal: React.FC<PlayerProfileModalProps> = ({ entry, o
             </div>
           )}
 
-          {/* Badges & Accolades */}
+          {/* Badges & Accolades (Admin-Awarded Only) */}
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Award className="w-3.5 h-3.5 text-amber-400" />
               <span>Player Badges &amp; Accolades</span>
             </h4>
 
-            <div className="flex flex-wrap gap-2">
-              {entry.rank === 1 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold">
-                  <Crown className="w-3.5 h-3.5" />
-                  <span>Reigning Champion</span>
-                </span>
-              )}
-              {entry.rank <= 3 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold">
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>Podium Finisher</span>
-                </span>
-              )}
-              {isChallenger && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-500/40 text-xs font-bold">
-                  <Flame className="w-3.5 h-3.5" />
-                  <span>Trial Conqueror</span>
-                </span>
-              )}
-              {entry.videoUrl && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold">
-                  <Video className="w-3.5 h-3.5" />
-                  <span>Proof Verified</span>
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">
-                <Swords className="w-3.5 h-3.5" />
-                <span>Verified Combatant</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-semibold">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Season IV Active</span>
-              </span>
-              {playerBuilds.length > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-semibold">
-                  <Hammer className="w-3.5 h-3.5" />
-                  <span>Master Architect</span>
-                </span>
-              )}
-            </div>
+            {(() => {
+              const awardedBadges = getBadgesForUsername(playerBadges, entry.minecraftUsername);
+              if (awardedBadges.length === 0) {
+                return (
+                  <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 px-4 py-3.5 text-xs text-slate-400 leading-relaxed">
+                    No badges awarded yet. Official badges are granted manually by server staff for
+                    event wins, builds, challenges, and community contributions.
+                  </div>
+                );
+              }
+              return (
+                <div className="flex flex-wrap gap-2">
+                  {awardedBadges.map((badge) => {
+                    const toneStyle = BADGE_TONE_CLASSES[badge.tone] || BADGE_TONE_CLASSES.emerald;
+                    return (
+                      <div
+                        key={badge.id}
+                        title={
+                          [badge.badgeDescription, badge.awardedDate ? `Awarded: ${badge.awardedDate}` : '']
+                            .filter(Boolean)
+                            .join(' • ') || badge.badgeTitle
+                        }
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold ${toneStyle.chip}`}
+                      >
+                        <span className={toneStyle.icon}>
+                          {renderBadgeIcon(badge.iconName, 'w-3.5 h-3.5')}
+                        </span>
+                        <span>{badge.badgeTitle}</span>
+                        {badge.awardedDate && (
+                          <span className="text-[10px] font-mono opacity-70 ml-0.5">
+                            ({badge.awardedDate})
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </div>
         </div>
 

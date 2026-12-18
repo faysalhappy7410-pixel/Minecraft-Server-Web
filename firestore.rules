@@ -92,7 +92,14 @@ service cloud.firestore {
         'bedrockHost', 'bedrockPort', 'minecraftVersion', 'discordUrl', 'youtubeUrl',
         'instagramUrl', 'facebookUrl', 'announcementEnabled', 'announcementType',
         'announcementTitle', 'announcementMessage', 'announcementLinkText',
-        'announcementLinkUrl', 'customizedCollections', 'published', 'updatedAt'
+        'announcementLinkUrl', 'serverDownNoticeEnabled', 'serverDownNoticeTitle',
+        'serverDownNoticeMessage', 'serverDownNoticeReason1Title',
+        'serverDownNoticeReason1Desc', 'serverDownNoticeReason2Title',
+        'serverDownNoticeReason2Desc', 'serverDownNoticeDiscordNote',
+        'fundingEnabled', 'fundingTitle', 'fundingDescription',
+        'fundingGoalAmount', 'fundingCurrentAmount', 'fundingCurrency',
+        'fundingSupportUrl', 'comebackDateIso', 'comebackHeading',
+        'discordInviteCode', 'customizedCollections', 'published', 'updatedAt'
       ]) &&
       data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 60 &&
       data.tagline is string && data.tagline.size() >= 1 && data.tagline.size() <= 160 &&
@@ -117,7 +124,25 @@ service cloud.firestore {
       (!('announcementMessage' in data) || (data.announcementMessage is string && data.announcementMessage.size() <= 600)) &&
       (!('announcementLinkText' in data) || (data.announcementLinkText is string && data.announcementLinkText.size() <= 80)) &&
       (!('announcementLinkUrl' in data) || (data.announcementLinkUrl is string && data.announcementLinkUrl.size() <= 300)) &&
-      (!('customizedCollections' in data) || data.customizedCollections is list) &&
+      (!('serverDownNoticeEnabled' in data) || data.serverDownNoticeEnabled is bool) &&
+      (!('serverDownNoticeTitle' in data) || (data.serverDownNoticeTitle is string && data.serverDownNoticeTitle.size() <= 120)) &&
+      (!('serverDownNoticeMessage' in data) || (data.serverDownNoticeMessage is string && data.serverDownNoticeMessage.size() <= 500)) &&
+      (!('serverDownNoticeReason1Title' in data) || (data.serverDownNoticeReason1Title is string && data.serverDownNoticeReason1Title.size() <= 80)) &&
+      (!('serverDownNoticeReason1Desc' in data) || (data.serverDownNoticeReason1Desc is string && data.serverDownNoticeReason1Desc.size() <= 350)) &&
+      (!('serverDownNoticeReason2Title' in data) || (data.serverDownNoticeReason2Title is string && data.serverDownNoticeReason2Title.size() <= 80)) &&
+      (!('serverDownNoticeReason2Desc' in data) || (data.serverDownNoticeReason2Desc is string && data.serverDownNoticeReason2Desc.size() <= 350)) &&
+      (!('serverDownNoticeDiscordNote' in data) || (data.serverDownNoticeDiscordNote is string && data.serverDownNoticeDiscordNote.size() <= 400)) &&
+      (!('fundingEnabled' in data) || data.fundingEnabled is bool) &&
+      (!('fundingTitle' in data) || (data.fundingTitle is string && data.fundingTitle.size() <= 120)) &&
+      (!('fundingDescription' in data) || (data.fundingDescription is string && data.fundingDescription.size() <= 400)) &&
+      (!('fundingGoalAmount' in data) || (data.fundingGoalAmount is number && data.fundingGoalAmount >= 0 && data.fundingGoalAmount <= 10000000)) &&
+      (!('fundingCurrentAmount' in data) || (data.fundingCurrentAmount is number && data.fundingCurrentAmount >= 0 && data.fundingCurrentAmount <= 10000000)) &&
+      (!('fundingCurrency' in data) || (data.fundingCurrency is string && data.fundingCurrency.size() <= 12)) &&
+      (!('fundingSupportUrl' in data) || (data.fundingSupportUrl is string && data.fundingSupportUrl.size() <= 300)) &&
+      (!('comebackDateIso' in data) || (data.comebackDateIso is string && data.comebackDateIso.size() <= 60)) &&
+      (!('comebackHeading' in data) || (data.comebackHeading is string && data.comebackHeading.size() <= 120)) &&
+      (!('discordInviteCode' in data) || (data.discordInviteCode is string && data.discordInviteCode.size() <= 64)) &&
+      (!('customizedCollections' in data) || data.customizedCollections is map || data.customizedCollections is list) &&
       data.published is bool &&
       isValidTimestampString(data.updatedAt);
     }
@@ -450,6 +475,174 @@ service cloud.firestore {
       isValidTimestampString(data.createdAt);
     }
 
+    function isValidWaitlistEntry(data) {
+      return data.keys().hasAll([
+        'email', 'minecraftUsername', 'platform', 'note', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'email', 'minecraftUsername', 'platform', 'note', 'createdAt'
+      ]) &&
+      data.email is string && data.email.size() <= 254 &&
+      (data.email.size() == 0 || data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')) &&
+      data.minecraftUsername is string && data.minecraftUsername.size() <= 16 &&
+      (data.minecraftUsername.size() == 0 || data.minecraftUsername.matches('^[a-zA-Z0-9_]{3,16}$')) &&
+      (data.email.size() >= 5 || data.minecraftUsername.size() >= 3) &&
+      data.platform is string && (data.platform == 'Java' || data.platform == 'Bedrock' || data.platform == 'Both') &&
+      data.note is string && data.note.size() <= 280 &&
+      isValidTimestampString(data.createdAt);
+    }
+
+    function isValidRoadmapItem(data) {
+      return data.keys().hasAll([
+        'phaseLabel', 'title', 'description', 'status', 'etaLabel',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'phaseLabel', 'title', 'description', 'status', 'etaLabel',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.phaseLabel is string && data.phaseLabel.size() >= 1 && data.phaseLabel.size() <= 40 &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.description is string && data.description.size() >= 1 && data.description.size() <= 600 &&
+      data.status is string && (data.status == 'Planned' || data.status == 'In Progress' || data.status == 'Completed') &&
+      data.etaLabel is string && data.etaLabel.size() <= 40 &&
+      data.order is number &&
+      data.published is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
+    function isValidPlayerBadge(data) {
+      return data.keys().hasAll([
+        'minecraftUsername', 'badgeTitle', 'badgeDescription', 'iconName',
+        'tone', 'awardedDate', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'minecraftUsername', 'badgeTitle', 'badgeDescription', 'iconName',
+        'tone', 'awardedDate', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.minecraftUsername is string && data.minecraftUsername.size() >= 3 && data.minecraftUsername.size() <= 16 &&
+      data.minecraftUsername.matches('^[a-zA-Z0-9_]{3,16}$') &&
+      data.badgeTitle is string && data.badgeTitle.size() >= 1 && data.badgeTitle.size() <= 50 &&
+      data.badgeDescription is string && data.badgeDescription.size() <= 200 &&
+      data.iconName is string && (
+        data.iconName == 'Trophy' || data.iconName == 'Crown' || data.iconName == 'Shield' ||
+        data.iconName == 'Flame' || data.iconName == 'Hammer' || data.iconName == 'Star' ||
+        data.iconName == 'Award' || data.iconName == 'Swords' || data.iconName == 'Clock' ||
+        data.iconName == 'Sparkles' || data.iconName == 'Heart' || data.iconName == 'Medal'
+      ) &&
+      data.tone is string && (
+        data.tone == 'emerald' || data.tone == 'amber' || data.tone == 'cyan' ||
+        data.tone == 'rose' || data.tone == 'indigo' || data.tone == 'slate'
+      ) &&
+      data.awardedDate is string && data.awardedDate.size() <= 40 &&
+      data.published is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
+    function isValidHostingCost(data) {
+      return data.keys().hasAll([
+        'label', 'amount', 'currency', 'billingCycle', 'note',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'label', 'amount', 'currency', 'billingCycle', 'note',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.label is string && data.label.size() >= 1 && data.label.size() <= 80 &&
+      data.amount is number && data.amount >= 0 && data.amount <= 1000000 &&
+      data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 12 &&
+      data.billingCycle is string && (
+        data.billingCycle == 'Monthly' || data.billingCycle == 'Yearly' || data.billingCycle == 'One-Time'
+      ) &&
+      data.note is string && data.note.size() <= 200 &&
+      data.order is number &&
+      data.published is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
+    function isValidPollOptionsList(opts) {
+      return opts is list && opts.size() >= 2 && opts.size() <= 6 &&
+        opts[0] is string && opts[0].size() >= 1 && opts[0].size() <= 80 &&
+        opts[1] is string && opts[1].size() >= 1 && opts[1].size() <= 80 &&
+        (opts.size() < 3 || (opts[2] is string && opts[2].size() >= 1 && opts[2].size() <= 80)) &&
+        (opts.size() < 4 || (opts[3] is string && opts[3].size() >= 1 && opts[3].size() <= 80)) &&
+        (opts.size() < 5 || (opts[4] is string && opts[4].size() >= 1 && opts[4].size() <= 80)) &&
+        (opts.size() < 6 || (opts[5] is string && opts[5].size() >= 1 && opts[5].size() <= 80));
+    }
+
+    function isValidCommunityPoll(data) {
+      return data.keys().hasAll([
+        'question', 'description', 'options', 'isActive',
+        'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'question', 'description', 'options', 'isActive',
+        'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.question is string && data.question.size() >= 1 && data.question.size() <= 160 &&
+      data.description is string && data.description.size() <= 300 &&
+      isValidPollOptionsList(data.options) &&
+      data.isActive is bool &&
+      data.published is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
+    function isValidPollVote(data) {
+      return data.keys().hasAll(['optionIndex', 'createdAt']) &&
+      data.keys().hasOnly(['optionIndex', 'createdAt']) &&
+      data.optionIndex is int && data.optionIndex >= 0 && data.optionIndex <= 5 &&
+      isValidTimestampString(data.createdAt);
+    }
+
+    function isValidPrelaunchClan(data) {
+      return data.keys().hasAll([
+        'clanName', 'clanTag', 'leaderUsername', 'edition', 'memberEstimate',
+        'motto', 'discordContact', 'approved', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'clanName', 'clanTag', 'leaderUsername', 'edition', 'memberEstimate',
+        'motto', 'discordContact', 'approved', 'createdAt', 'updatedAt'
+      ]) &&
+      data.clanName is string && data.clanName.size() >= 2 && data.clanName.size() <= 40 &&
+      data.clanTag is string && data.clanTag.size() >= 2 && data.clanTag.size() <= 6 &&
+      data.leaderUsername is string && data.leaderUsername.size() >= 3 && data.leaderUsername.size() <= 16 &&
+      data.leaderUsername.matches('^[a-zA-Z0-9_]{3,16}$') &&
+      data.edition is string && (data.edition == 'Java' || data.edition == 'Bedrock' || data.edition == 'Both') &&
+      data.memberEstimate is number && data.memberEstimate >= 1 && data.memberEstimate <= 100 &&
+      data.motto is string && data.motto.size() <= 180 &&
+      data.discordContact is string && data.discordContact.size() <= 60 &&
+      data.approved is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
+    function isValidDevlog(data) {
+      return data.keys().hasAll([
+        'title', 'tag', 'dateLabel', 'summary', 'imageUrl',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'tag', 'dateLabel', 'summary', 'imageUrl',
+        'order', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.tag is string && (
+        data.tag == 'Sneak Peek' || data.tag == 'Devlog' ||
+        data.tag == 'Map Update' || data.tag == 'Rules' || data.tag == 'Hosting'
+      ) &&
+      data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500 &&
+      data.imageUrl is string && data.imageUrl.size() <= 500 &&
+      data.order is number &&
+      data.published is bool &&
+      isValidTimestampString(data.createdAt) &&
+      isValidTimestampString(data.updatedAt);
+    }
+
     // =========================================================================
     // 3. COLLECTION MATCH RULES
     // =========================================================================
@@ -638,6 +831,85 @@ service cloud.firestore {
       allow create: if isAdmin() && isValidId(linkId) && isValidSocialLink(incoming());
       allow update: if isAdmin() && isValidId(linkId) && isValidSocialLink(incoming()) && incoming().createdAt == existing().createdAt;
       allow delete: if isAdmin() && isValidId(linkId);
+    }
+
+    // WAITLIST COLLECTION (Public write-only comeback notifications; PII strictly admin-read-only)
+    match /waitlist/{entryId} {
+      allow get: if isAdmin() && isValidId(entryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(entryId) && isValidWaitlistEntry(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // ROADMAP ITEMS COLLECTION (Public comeback milestones, managed by admins)
+    match /roadmap_items/{itemId} {
+      allow get: if isValidId(itemId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(itemId) && isValidRoadmapItem(incoming());
+      allow update: if isAdmin() && isValidId(itemId) && isValidRoadmapItem(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // PLAYER BADGES COLLECTION (Admin-awarded badges & accolades; public reads only published badges)
+    match /player_badges/{badgeId} {
+      allow get: if isValidId(badgeId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(badgeId) && isValidPlayerBadge(incoming());
+      allow update: if isAdmin() && isValidId(badgeId) && isValidPlayerBadge(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(badgeId);
+    }
+
+    // HOSTING COSTS COLLECTION (Transparent monthly/yearly cost items managed by admins)
+    match /hosting_costs/{costId} {
+      allow get: if isValidId(costId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(costId) && isValidHostingCost(incoming());
+      allow update: if isAdmin() && isValidId(costId) && isValidHostingCost(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(costId);
+    }
+
+    // COMMUNITY POLLS COLLECTION (Admin-managed polls + non-PII per-UID vote docs)
+    match /community_polls/{pollId} {
+      allow get: if isValidId(pollId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(pollId) && isValidCommunityPoll(incoming());
+      allow update: if isAdmin() && isValidId(pollId) && isValidCommunityPoll(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(pollId);
+
+      match /votes/{voterUid} {
+        allow get: if isValidId(pollId) && isValidId(voterUid);
+        allow list: if isValidId(pollId) && resource.data.optionIndex is int;
+        allow create: if isSignedIn() && isValidId(pollId) && isValidId(voterUid) && isOwner(voterUid) &&
+          isValidPollVote(incoming()) &&
+          get(/databases/$(database)/documents/community_polls/$(pollId)).data.isActive == true &&
+          get(/databases/$(database)/documents/community_polls/$(pollId)).data.published == true &&
+          incoming().optionIndex < get(/databases/$(database)/documents/community_polls/$(pollId)).data.options.size();
+        allow update: if isSignedIn() && isValidId(pollId) && isValidId(voterUid) && isOwner(voterUid) &&
+          isValidPollVote(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          get(/databases/$(database)/documents/community_polls/$(pollId)).data.isActive == true &&
+          incoming().optionIndex < get(/databases/$(database)/documents/community_polls/$(pollId)).data.options.size();
+        allow delete: if isAdmin() && isValidId(pollId) && isValidId(voterUid);
+      }
+    }
+
+    // PRE-LAUNCH CLANS COLLECTION (Public submission pending approval; admins approve/manage)
+    match /prelaunch_clans/{clanId} {
+      allow get: if isValidId(clanId) && (resource.data.approved == true || isAdmin());
+      allow list: if resource.data.approved == true || isAdmin();
+      allow create: if isValidId(clanId) && isValidPrelaunchClan(incoming()) && (incoming().approved == false || isAdmin());
+      allow update: if isAdmin() && isValidId(clanId) && isValidPrelaunchClan(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(clanId);
+    }
+
+    // DEVLOGS COLLECTION (Short sneak-peek updates posted by admins)
+    match /devlogs/{devlogId} {
+      allow get: if isValidId(devlogId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(devlogId) && isValidDevlog(incoming());
+      allow update: if isAdmin() && isValidId(devlogId) && isValidDevlog(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(devlogId);
     }
   }
 }

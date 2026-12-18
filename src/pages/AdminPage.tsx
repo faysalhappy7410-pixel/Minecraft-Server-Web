@@ -9,6 +9,7 @@ import {
 } from 'firebase/firestore';
 import {
   AlertCircle,
+  Award,
   Bell,
   Calendar,
   CheckCircle2,
@@ -78,6 +79,9 @@ import { GlobalAnnouncementType, SiteSettings, UserProfile } from '../types/cms'
 import { ResilientImage } from '../components/ResilientImage';
 import { MinecraftAvatar } from '../components/MinecraftAvatar';
 import { UnusedImageCleanupSection } from '../components/UnusedImageCleanupSection';
+import { AdminComebackControls } from '../components/AdminComebackControls';
+import { AdminBadgesManager } from '../components/AdminBadgesManager';
+import { AdminEngagementHub } from '../components/AdminEngagementHub';
 import { scrollToTop } from '../components/ScrollToTop';
 
 type AdminSidebarSection =
@@ -88,8 +92,11 @@ type AdminSidebarSection =
   | 'events_manager'
   | 'announcements_manager'
   | 'leaderboards_manager'
+  | 'badges_manager'
   | 'users'
   | 'storage_cleanup'
+  | 'comeback_hub'
+  | 'engagement_hub'
   | 'site_settings'
   | 'content'
   | 'community'
@@ -586,6 +593,7 @@ export const AdminPage: React.FC = () => {
     events,
     news,
     leaderboards,
+    playerBadges,
     isUsingSeedFallback,
     refreshCms,
     refreshUserProfile,
@@ -1520,6 +1528,27 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
+                  setActiveSection('badges_manager');
+                  setIsFormOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  activeSection === 'badges_manager'
+                    ? 'bg-emerald-400 text-slate-950'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Award className="w-4 h-4" />
+                  <span>Player Badges</span>
+                </span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950/30">
+                  {playerBadges.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
                   setActiveSection('events_manager');
                   setActiveCollection('events');
                   setIsFormOpen(false);
@@ -1584,6 +1613,48 @@ export const AdminPage: React.FC = () => {
               <div className="pt-2 pb-1 px-2 text-[10px] font-mono uppercase tracking-wider text-slate-500">
                 Website Configuration
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSection('comeback_hub');
+                  setIsFormOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  activeSection === 'comeback_hub'
+                    ? 'bg-emerald-600 text-white'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Bell className="w-4 h-4 text-amber-300" />
+                  <span>Comeback &amp; Funding</span>
+                </span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300">
+                  New
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSection('engagement_hub');
+                  setIsFormOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  activeSection === 'engagement_hub'
+                    ? 'bg-emerald-600 text-white'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Crown className="w-4 h-4 text-cyan-300" />
+                  <span>Costs, Polls &amp; Clans</span>
+                </span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300">
+                  Extras
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -1932,6 +2003,15 @@ export const AdminPage: React.FC = () => {
               </div>
             </div>
           )}
+
+          {/* SECTION: COMEBACK HUB (Popup Notice, Funding Tracker, Countdown, Roadmap & Waitlist) */}
+          {activeSection === 'comeback_hub' && <AdminComebackControls />}
+
+          {/* SECTION: PLAYER BADGES MANAGER */}
+          {activeSection === 'badges_manager' && <AdminBadgesManager />}
+
+          {/* SECTION: ENGAGEMENT EXTRAS (Hosting Costs, Polls, Clans & Mini Devlogs) */}
+          {activeSection === 'engagement_hub' && <AdminEngagementHub />}
 
           {/* SECTION 2: SITE SETTINGS */}
           {activeSection === 'site_settings' && (

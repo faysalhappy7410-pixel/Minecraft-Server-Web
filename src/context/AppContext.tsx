@@ -5,8 +5,11 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  limit,
   onSnapshot,
+  query,
   setDoc,
+  where,
 } from 'firebase/firestore';
 import {
   auth,
@@ -30,6 +33,8 @@ import {
   LeaderboardEntryItem,
   LiveServerStatus,
   NewsArticleItem,
+  PlayerBadgeItem,
+  RoadmapItem,
   RuleItem,
   ServerCommandItem,
   SiteSettings,
@@ -97,6 +102,8 @@ interface AppContextValue {
   remindedEventIds: string[];
   toggleEventReminder: (event: CommunityEventItem) => Promise<boolean>;
   news: NewsArticleItem[];
+  roadmapItems: RoadmapItem[];
+  playerBadges: PlayerBadgeItem[];
   socialLinks: SocialLinkItem[];
   cmsLoading: boolean;
   isUsingSeedFallback: boolean;
@@ -175,6 +182,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [events, setEvents] = useState<CommunityEventItem[]>([]);
   const [eventReminders, setEventReminders] = useState<EventReminderItem[]>([]);
   const [news, setNews] = useState<NewsArticleItem[]>([]);
+  const [roadmapItems, setRoadmapItems] = useState<RoadmapItem[]>([]);
+  const [playerBadges, setPlayerBadges] = useState<PlayerBadgeItem[]>([]);
   const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([]);
   const [cmsLoading, setCmsLoading] = useState<boolean>(true);
   const [isUsingSeedFallback, setIsUsingSeedFallback] = useState<boolean>(false);
@@ -186,7 +195,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     playersOnline: 0,
     playersMax: 0,
     version: DEFAULT_SITE_SETTINGS.minecraftVersion,
-    motdClean: 'PRO PLAYERS — Free hosting: server may be in standby mode.',
+    motdClean: 'PRO PLAYERS — Server is currently offline.',
     lastCheckedAt: new Date().toISOString(),
   });
 
@@ -197,7 +206,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     playersOnline: 0,
     playersMax: 0,
     version: DEFAULT_SITE_SETTINGS.minecraftVersion,
-    motdClean: 'PRO PLAYERS Bedrock Gateway — Free hosting: server may be in standby mode.',
+    motdClean: 'PRO PLAYERS Bedrock Gateway — Server is currently offline.',
     lastCheckedAt: new Date().toISOString(),
   });
 
@@ -425,6 +434,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         liveEvents,
         liveNews,
         liveSocialLinks,
+        liveRoadmapItems,
       ] = await Promise.all([
         fetchLiveCollection<StoryItem>('stories', defaultMap, (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)),
         fetchLiveCollection<RuleItem>('rules', normalizeRuleDoc, (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)),
@@ -442,8 +452,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           String(b.publishDate || '').localeCompare(String(a.publishDate || ''))
         ),
         fetchLiveCollection<SocialLinkItem>('social_links', defaultMap, (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)),
+        fetchLiveCollection<RoadmapItem>('roadmap_items', defaultMap, (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)),
       ]);
 
+      try {
+        const badgeSnap = await getDocs(
+          query(collection(db, 'player_badges'), where('published', '==', true), limit(200))
+        );
+        const liveBadges: PlayerBadgeItem[] = badgeSnap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<PlayerBadgeItem, 'id'>),
+        }));
+        setPlayerBadges(liveBadges);
+      } catch {
+        setPlayerBadges([]);
+      }
       setStories(liveStories);
       setRules(liveRules);
       setCommands(liveCommands);
@@ -458,6 +481,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setEvents(liveEvents);
       setNews(liveNews);
       setSocialLinks(liveSocialLinks);
+      setRoadmapItems(liveRoadmapItems);
       setIsUsingSeedFallback(false);
     } finally {
       setCmsLoading(false);
@@ -699,6 +723,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       )
     );
 
+    unsubscribers.push(
+      onSnapshot(
+        query(collection(db, 'roadmap_items'), limit(50)),
+        (snap) => {
+          const docs = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<RoadmapItem, 'id'>) }))
+            .filter((r) => r.published !== false)
+            .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+          setRoadmapItems(docs);
+        },
+        () => {}
+      )
+    );
+
+    unsubscribers.push(
+      onSnapshot(
+        query(collection(db, 'player_badges'), where('published', '==', true), limit(200)),
+        (snap) => {
+          const docs = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<PlayerBadgeItem, 'id'>) }))
+            .filter((b) => b.published !== false)
+            .sort((a, b) => String(b.awardedDate || b.createdAt || '').localeCompare(String(a.awardedDate || a.createdAt || '')));
+          setPlayerBadges(docs);
+        },
+        () => {}
+      )
+    );
+
     return () => {
       unsubscribers.forEach((unsub) => unsub());
     };
@@ -804,7 +856,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             version,
             motdClean: isOnline
               ? motdClean
-              : 'Server is currently offline or in free-hosting standby mode.',
+              : 'Server is currently offline or under scheduled maintenance.',
             lastCheckedAt: checkedAt,
           });
         } catch (err) {
@@ -815,7 +867,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             playersOnline: 0,
             playersMax: 0,
             version: siteSettings.minecraftVersion,
-            motdClean: 'Server is currently offline or unreachable (Free hosting standby).',
+            motdClean: 'Server is currently offline or unreachable.',
             lastCheckedAt: checkedAt,
             error: err instanceof Error ? err.message : 'Unable to reach status API',
           });
@@ -860,7 +912,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             version,
             motdClean: isOnline
               ? motdClean
-              : 'Bedrock gateway is currently offline or in free-hosting standby mode.',
+              : 'Bedrock gateway is currently offline or under scheduled maintenance.',
             lastCheckedAt: checkedAt,
           });
         } catch (err) {
@@ -871,7 +923,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             playersOnline: 0,
             playersMax: 0,
             version: siteSettings.minecraftVersion,
-            motdClean: 'Bedrock gateway is currently offline or unreachable (Free hosting standby).',
+            motdClean: 'Bedrock gateway is currently offline or unreachable.',
             lastCheckedAt: checkedAt,
             error: err instanceof Error ? err.message : 'Unable to reach status API',
           });
@@ -1021,6 +1073,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         remindedEventIds,
         toggleEventReminder,
         news,
+        roadmapItems,
+        playerBadges,
         socialLinks: syncedSocialLinks,
         cmsLoading,
         isUsingSeedFallback,
