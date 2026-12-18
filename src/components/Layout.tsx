@@ -24,6 +24,7 @@ import { ResilientImage } from './ResilientImage';
 import { MinecraftAvatar } from './MinecraftAvatar';
 import { normalizeAssetUrl, FALLBACK_BACKGROUND_URL } from '../lib/assetHelper';
 import { scrollToTop } from './ScrollToTop';
+import { ServerDownNoticeModal } from './ServerDownNoticeModal';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, userProfile, isAdmin, siteSettings, news } = useApp();
@@ -598,6 +599,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </div>
       </footer>
+
+      {/* Temporary Server Down Notice Popup on Website Entry */}
+      <ServerDownNoticeModal />
     </div>
   );
 };
